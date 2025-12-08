@@ -10,7 +10,9 @@ const Stack = createNativeStackNavigator();
 export default function App() {
   return(
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator screenOptions={{
+        header:()=><Header/>
+      }}>
         <Stack.Screen name='My Wallpaper' component={Home} />
         <Stack.Screen name='WalDetails' component={WalDetails}/>
         <Stack.Screen name='Search' component={Search}/>

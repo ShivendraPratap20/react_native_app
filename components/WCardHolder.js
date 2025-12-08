@@ -1,4 +1,4 @@
-import { Text, View, StyleSheet, FlatList, Image, Button, TouchableOpacity } from "react-native";
+import { Text, View, StyleSheet, FlatList, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useState, useEffect } from "react";
 import { api_call } from "../api";
@@ -54,7 +54,7 @@ const WCard = ({ item }) => {
 
             />
             <View style={styles.txtCont}>
-                <Text style={styles.name}>{'Grassphoper'}</Text>
+                <Text style={styles.name}>{item.tags.split(",")[0]}</Text>
                 <Text><Feather name='heart' size={20} color={'rgb(25, 72, 95)'} /> {item.likes}</Text>
                 <Text><Feather name='user' size={20} color={'rgb(25, 72, 95)'} /> {item.user}</Text>
             </View>

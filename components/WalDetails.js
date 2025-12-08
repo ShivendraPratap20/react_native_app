@@ -1,5 +1,6 @@
 import { View, Image, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useRoute } from '@react-navigation/native';
+import { Feather } from '@react-native-vector-icons/feather';
 
 const WalDetails = () => {
   const route = useRoute();
@@ -14,11 +15,11 @@ const WalDetails = () => {
       />
 
       <View style={styles.infoCard}>
-        <Text style={styles.title}>{wallpaper.tags}</Text>
-        <Text style={styles.detail}>Likes {wallpaper.likes.toLocaleString()}</Text>
-        <Text style={styles.detail}>Views {wallpaper.views.toLocaleString()}</Text>
-        <Text style={styles.detail}>Downloads {wallpaper.downloads.toLocaleString()}</Text>
-        <Text style={styles.author}>by {wallpaper.user}</Text>
+        <Text style={styles.title}>{wallpaper.tags.split(",")[0]}</Text>
+        <Text style={styles.detail}><Feather name='heart' size={20} color={'rgb(25, 72, 95)'} /> Likes {wallpaper.likes.toLocaleString()}</Text>
+        <Text style={styles.detail}><Feather name='eye' size={20} color={'rgb(25, 72, 95)'} /> Views {wallpaper.views.toLocaleString()}</Text>
+        <Text style={styles.detail}><Feather name='download' size={20} color={'rgb(25, 72, 95)'} /> Downloads {wallpaper.downloads.toLocaleString()}</Text>
+        <Text style={styles.author}><Feather name='user' size={20} color={'rgb(25, 72, 95)'} /> by {wallpaper.user}</Text>
 
         <TouchableOpacity style={styles.downloadBtn}>
           <Text style={styles.downloadText}>Download</Text>

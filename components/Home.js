@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import { View, StyleSheet, TextInput, Pressable, ScrollView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@react-native-vector-icons/feather';
 import ImgComp from './ImgComp';
 import CategoryBar from './CategoryBar';
 import WCardHolder from './WCardHolder';
 
 const Home = (props) => {
-  const { top } = useSafeAreaInsets();
-  const paddingTop = top > 0 ? top + 10 : 30;
   const [activeCategory, setActiveCategory] = useState(null);
   const [searchTxt, setSearchTxt] = useState(null);
 
@@ -23,7 +20,7 @@ const Home = (props) => {
   };
 
   return (
-    <View style={[styles.container, { paddingTop }]}>
+    <View style={[styles.container]}>
 
       <View style={styles.searchBar}>
         <TextInput style={styles.searchText} placeholder='Search your wallpaper' onChangeText={(value)=>{setSearchTxt(value)}} value={searchTxt}/>
@@ -37,7 +34,7 @@ const Home = (props) => {
       </View>
      
      <ScrollView 
-      style={{marginBottom:300}}>
+      style={{marginBottom:410}}>
         <WCardHolder category={'computer'}/>
         <WCardHolder category={'buildings'}/>
         <WCardHolder category={'nature'}/>
